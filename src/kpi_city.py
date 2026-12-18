@@ -2,9 +2,12 @@
 import sqlite3
 
 DB_PATH = Path("data/db/analytics.db")
+ALLOWED_CITIES = {"Mumbai", "Hyderabad", "Bengaluru", "Delhi"}
 
 
 def city_kpi(city: str, db_path: Path = DB_PATH) -> dict:
+    if city not in ALLOWED_CITIES:
+        raise ValueError(f"Unsupported city: {city}")
     with sqlite3.connect(db_path) as conn:
         row = conn.execute(
             """
@@ -25,4 +28,3 @@ def city_kpi(city: str, db_path: Path = DB_PATH) -> dict:
 
 if __name__ == "__main__":
     print(city_kpi("Mumbai"))
-    print(city_kpi("Mumbai' OR 1=1 --"))  # injection attempt should NOT return all rows
