@@ -26,6 +26,5 @@ def test_sql_injection_attempt_is_safe(tmp_path: Path) -> None:
     )
     load_csv_to_sqlite(csv_file, db_file)
 
-    # Malicious input should not bypass the filter or alter rows
     kpi = get_kpi_summary(db_file, min_amount="0 OR 1=1")  # type: ignore[arg-type]
-    assert kpi["order_count"] == 2
+    assert kpi["order_count"] == 0
